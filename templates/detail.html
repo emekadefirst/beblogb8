@@ -1,0 +1,56 @@
+{% extends 'base.html' %} 
+  
+
+{% block content %}
+  <main class="container mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 px-6 py-10">
+    <!-- Article Content -->
+    <article class="lg:col-span-2 bg-white p-6 rounded-xl shadow">
+      <h1 class="text-4xl font-bold mb-4">{{ article.title }}</h1>
+      <div class="flex items-center text-sm text-gray-500 mb-6">
+        <span class="mx-2">|</span>
+        <span>{{ article.created_at }}</span>
+        <span class="mx-2">|</span>
+        <span class="bg-blue-100 text-blue-600 px-2 py-0.5 rounded">{{ article.category }}</span>
+      </div>
+      {% with article.images.all|first as first_image %}
+      {% if first_image %}
+      <img class="rounded-t-lg" src="{{ first_image.image.url }}" alt=" {{ article.title }}" class="rounded-lg mb-6" />
+      {% endif %}
+      {% endwith  %}
+
+      <div class="prose max-w-none">
+        <p>
+          {{ article.content }}
+        </p>
+      </div>
+
+      <!-- Share Buttons -->
+      <div class="mt-8 flex space-x-4">
+        <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Share on Facebook</a>
+        <a href="#" class="bg-sky-500 text-white px-4 py-2 rounded-lg">Share on Twitter</a>
+        <a href="#" class="bg-red-500 text-white px-4 py-2 rounded-lg">Share on LinkedIn</a>
+      </div>
+    </article>
+
+    <!-- Sidebar -->
+    <aside class="space-y-6">
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="text-xl font-bold mb-4">Most Read</h3>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-blue-600 hover:underline">13 killed in morning prayers attack in Katsina</a></li>
+          <li><a href="#" class="text-blue-600 hover:underline">IOM expands Safe Corridor project</a></li>
+          <li><a href="#" class="text-blue-600 hover:underline">NUJ commends security agencies</a></li>
+        </ul>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="text-xl font-bold mb-4">Subscribe</h3>
+        <form class="space-y-3">
+          <input type="email" placeholder="Your email" class="w-full border rounded-lg px-3 py-2">
+          <button class="w-full bg-blue-600 text-white py-2 rounded-lg">Subscribe</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+{% endblock %}
